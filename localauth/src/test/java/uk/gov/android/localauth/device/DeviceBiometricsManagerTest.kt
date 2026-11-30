@@ -2,7 +2,7 @@ package uk.gov.android.localauth.device
 
 import android.app.KeyguardManager
 import androidx.biometric.BiometricManager
-import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_WEAK
+import androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -75,6 +75,6 @@ class DeviceBiometricsManagerTest {
     }
 
     private fun mockBiometricManager(code: Int) {
-        whenever(biometricsManager.canAuthenticate(eq(BIOMETRIC_WEAK))).thenReturn(code)
+        whenever(biometricsManager.canAuthenticate(eq(BIOMETRIC_STRONG))).thenReturn(code)
     }
 }

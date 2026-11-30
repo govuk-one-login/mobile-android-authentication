@@ -42,7 +42,6 @@ class AndroidKeyPairManagerAccessControlTest {
 
     @Test
     fun `passcode and biometrics requested when user has biometrics on`() = runTest {
-
         val expectedLevel = levelFor(biometricsEnabled = true)
 
         startSigning()
