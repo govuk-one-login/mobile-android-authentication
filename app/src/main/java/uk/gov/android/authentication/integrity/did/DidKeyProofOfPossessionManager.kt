@@ -15,6 +15,13 @@ import uk.gov.android.authentication.integrity.pop.ProofOfPossessionGenerator.ge
  * keys with biometric authentication. The generated PoP is a signed JWT that proves possession of the
  * private key corresponding to a DID key identifier.
  */
+@Deprecated(
+    message = "Use DidKeyProofOfPossessionManagerV2 instead",
+    replaceWith = ReplaceWith(
+        "DidKeyProofOfPossessionManagerV2",
+        "uk.gov.android.authentication.integrity.did.v2.DidKeyProofOfPossessionManagerV2",
+    ),
+)
 fun interface DidKeyProofOfPossessionManager {
     /**
      * Generates a signed Proof of Possession JWT using a DID key.
