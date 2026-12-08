@@ -30,6 +30,13 @@ import uk.gov.android.authentication.integrity.pop.ProofOfPossessionGenerator.ge
 import uk.gov.logging.api.v3.Logger
 
 @Suppress("TooManyFunctions")
+@Deprecated(
+    message = "Use AndroidKeyPairManagerV2 instead",
+    replaceWith = ReplaceWith(
+        "AndroidKeyPairManagerV2",
+        "uk.gov.android.authentication.integrity.keymanager.v2.AndroidKeyPairManagerV2",
+    ),
+)
 class AndroidKeyPairManager private constructor(
     private val logger: Logger,
     private val userAuthRequired: Boolean,

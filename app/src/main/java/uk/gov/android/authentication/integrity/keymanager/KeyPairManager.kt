@@ -9,6 +9,13 @@ import org.bouncycastle.asn1.ASN1Sequence
 import uk.gov.android.authentication.integrity.AppIntegrityUtils
 import uk.gov.android.authentication.integrity.keymanager.BiometricAuthHandler.PromptConfig
 
+@Deprecated(
+    message = "Use KeyPairManagerV2 instead",
+    replaceWith = ReplaceWith(
+        "KeyPairManagerV2",
+        "uk.gov.android.authentication.integrity.keymanager.v2.KeyPairManagerV2",
+    ),
+)
 interface KeyPairManager {
     /**
      * Authenticates the user and signs multiple data items with their respective keys.
