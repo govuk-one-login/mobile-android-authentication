@@ -38,8 +38,8 @@ import uk.gov.logging.api.v3.Logger
 /**
  * [KeyPairManagerV2] backed by the Android KeyStore.
  *
- * Behaves like [AndroidKeyPairManager] except that signing takes the [AccessControlLevel] from the
- * caller. Key generation still allows both device credential and strong biometrics: the prompt
+ * [AndroidKeyPairManager] takes the [AccessControlLevel] from the
+ * caller. Key generation allows both device credential and strong biometrics: the prompt
  * enforces the level, and keys keep working if the user turns biometrics back on.
  */
 @Suppress("TooManyFunctions")

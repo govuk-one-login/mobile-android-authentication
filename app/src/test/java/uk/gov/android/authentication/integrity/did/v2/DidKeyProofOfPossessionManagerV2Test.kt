@@ -55,7 +55,7 @@ class DidKeyProofOfPossessionManagerV2Test {
             authHandler = any(),
         )
         assertEquals(ALIAS, captor.firstValue[0].keyAlias)
-        assertEquals("header.payload.${getUrlSafeNoPaddingBase64(SIGNATURE)}", result)
+        assertEquals("" + UNSIGNED_JWT + "." + "${getUrlSafeNoPaddingBase64(SIGNATURE)}", result)
     }
 
     @Test
@@ -110,6 +110,7 @@ class DidKeyProofOfPossessionManagerV2Test {
     companion object {
         private const val ALIAS = "test-alias"
         private const val ISS = "urn:fdc:gov:uk:test-iss"
+        private const val UNSIGNED_JWT = "header.payload"
         private val SIGNATURE = byteArrayOf(1, 2, 3, 4, 5)
     }
 }
