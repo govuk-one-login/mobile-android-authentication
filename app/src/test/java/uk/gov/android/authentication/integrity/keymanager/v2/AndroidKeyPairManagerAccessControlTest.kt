@@ -48,10 +48,8 @@ class AndroidKeyPairManagerAccessControlTest {
     @Test
     fun `passcode and biometrics requested when caller asks for PASSCODE_AND_BIOMETRICS`() =
         runTest {
-
             val level = AccessControlLevel.PASSCODE_AND_BIOMETRICS
             startSigning(level)
-
 
             assertEquals(level, requestCaptor.firstValue.accessControlLevel)
             assertEquals(
@@ -63,7 +61,6 @@ class AndroidKeyPairManagerAccessControlTest {
     @Test
     fun `only passcode requested when caller asks for PASSCODE`() = runTest {
         startSigning(AccessControlLevel.PASSCODE)
-
 
         assertEquals(AccessControlLevel.PASSCODE, requestCaptor.firstValue.accessControlLevel)
         assertEquals(

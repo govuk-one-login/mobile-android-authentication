@@ -28,10 +28,10 @@ import uk.gov.android.authentication.integrity.keymanager.BiometricAuthHandler
 import uk.gov.android.authentication.integrity.keymanager.BiometricAuthHandler.AccessControlLevel
 import uk.gov.android.authentication.integrity.keymanager.BiometricAuthHandler.Callback
 import uk.gov.android.authentication.integrity.keymanager.BiometricAuthHandler.Request
-import uk.gov.android.authentication.integrity.keymanager.KeyPairManager.Companion.convertSignatureToASN1
 import uk.gov.android.authentication.integrity.keymanager.KeySigningException
 import uk.gov.android.authentication.integrity.keymanager.SignRequest
 import uk.gov.android.authentication.integrity.keymanager.SignedData
+import uk.gov.android.authentication.integrity.keymanager.v2.KeyPairManagerV2.Companion.convertSignatureToASN1
 import uk.gov.android.authentication.integrity.pop.ProofOfPossessionGenerator.getUrlSafeNoPaddingBase64
 import uk.gov.logging.api.v3.Logger
 
@@ -219,9 +219,23 @@ class AndroidKeyPairManagerV2 private constructor(
     }
 
     companion object {
+
+        /**
+         * Authentication validity timeout in seconds for KeyStore keys.
+         *
+         * This value determines how long a key remains unlocked after successful biometric/device
+         * credential authentication, allowing multiple cryptographic operations within the timeout window.
+         *
+         * **Note:** Keys created with stricter authentication requirements (e.g., per-operation with timeout=0)
+         * can be used with less strict requirements (e.g., timed window). However, keys created with a
+         * specific timeout cannot be made MORE restrictive without recreation.
+         *
+         * Current value of 15 seconds allows multiple signature operations with a single authentication prompt.
+         */
+        @VisibleForTesting
         const val TAG = "AndroidKeyPairManagerV2"
-        const val KEYSTORE = AndroidKeyPairManager.KEYSTORE
-        private const val KEY_TIMEOUT_SECONDS = AndroidKeyPairManager.KEY_TIMEOUT_SECONDS
+        const val KEYSTORE = "AndroidKeyStore"
+        private const val KEY_TIMEOUT_SECONDS = 15
         private const val ALG = "SHA256withECDSA"
         private const val EC_DOMAIN_STANDARD_NAME = "secp256r1"
         private const val EC_POINTS_LENGTH_REQUIREMENT = 32
